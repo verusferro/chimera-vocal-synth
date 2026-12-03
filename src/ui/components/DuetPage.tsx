@@ -20,6 +20,7 @@ import { AnatomyView3D, type HeadFeed } from "./AnatomyView3D.tsx";
 import { Screen } from "./Screen.tsx";
 import { TeleTrack } from "../../show/tele.ts";
 import { Transport } from "../../show/transport.ts";
+import { fetchOk } from "../../show/fetch.ts";
 import { getModel } from "../useModel.ts";
 import { VoiceModel } from "../analysis.ts";
 import { bodyLabel } from "../body.ts";
@@ -81,12 +82,6 @@ function together(ons: [number, number | null][][]): [number, number | null][][]
 
 /** the heads as the face screen shows them by default, less the measurement labels */
 const VIEW: ViewFlags = { pressure: true, particles: true, grid: false, calipers: false };
-
-async function fetchOk(url: string): Promise<Response> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${url}: ${r.status} ${r.statusText}`);
-  return r;
-}
 
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
